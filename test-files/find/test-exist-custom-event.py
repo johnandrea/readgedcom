@@ -20,3 +20,7 @@ everyone = readgedcom.find_individuals( data, 'name', '', 'exist' )
 readgedcom.print_individuals( data, everyone )
 
 expected( 'has blood fact', readgedcom.find_individuals( data, 'even.blood', '', 'exist' ), [1,2] )
+
+expected( 'has obit fact', readgedcom.find_individuals( data, 'fact.obit', '', 'exist' ), [1] )
+expected( 'no obit fact', readgedcom.find_individuals( data, 'fact.obit', '', 'not exist' ), [2,3] )
+expected( 'has any fact', readgedcom.find_individuals( data, 'fact', '', 'exist' ), [1,3] )

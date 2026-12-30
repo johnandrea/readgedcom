@@ -2771,6 +2771,9 @@ def find_individuals( data, search_tag, search_value, operation='=', only_best=T
                     search_through_list = [ individual[BEST_EVENT_KEY][tag] ]
 
                  for i in search_through_list:
+                     if tag == 'fact' and individual[tag][i].get( 'type' ) == subtag:
+                        result = True
+                        break
                      if subtag in individual[tag][i]:
                         result = True
                         if subtag == 'date':
@@ -2814,7 +2817,7 @@ def find_individuals( data, search_tag, search_value, operation='=', only_best=T
                      if subtag:
                         found = False
                         for event in data[PARSED_INDI][indi][tag]:
-                            if subtag in event:
+                            if subtag in event or (tag == 'fact' and event.get( 'type' ) == subtag):
                                found = True
                                break
                   if found:

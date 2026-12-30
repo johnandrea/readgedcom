@@ -13,6 +13,8 @@
 2 DATE 1910
 1 EVEN B+
 2 TYPE blood
+1 FACT newspaper
+2 TYPE obit
 0 @I2@ INDI
 1 NAME B. /O- Born 1920/
 1 BIRT
@@ -24,5 +26,7 @@
 1 BIRT
 2 DATE 1930
 1 EVEN other
+2 TYPE other
+1 FACT ledger
 2 TYPE other
 0 TRLR
